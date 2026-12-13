@@ -1,10 +1,13 @@
-import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const login = "VuxSussy";
 const assetDirectory = fileURLToPath(new URL("../assets/", import.meta.url));
+const readmePath = fileURLToPath(new URL("../README.md", import.meta.url));
+const rawAssets = "https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/";
 const number = new Intl.NumberFormat("en-US");
 const portraitWidth = 48;
 const portraitHeight = 29;
@@ -367,12 +370,23 @@ async function main() {
     [`github-streak-${mode}.svg`, renderStreak(theme, stats)],
     [`github-numbers-${mode}.svg`, renderNumbers(theme, stats)],
   ]);
+  const readme = await readFile(readmePath, "utf8");
+  let updatedReadme = readme;
+  for (const [name, contents] of files) {
+    const version = createHash("sha256").update(contents).digest("hex").slice(0, 16);
+    const url = `${rawAssets}${name}?v=${version}`;
+    const image = new RegExp(`(src(?:set)?=")(?:\\./|https://raw\\.githubusercontent\\.com/VuxSussy/VuxSussy/refs/heads/main/)assets/${name.replace(".", "\\.")}(?:\\?v=[a-f0-9]+)?"`, "g");
+    updatedReadme = updatedReadme.replace(image, (_match, attribute) => `${attribute}${url}"`);
+  }
 
   await mkdir(assetDirectory, { recursive: true });
   const staging = await mkdtemp(join(assetDirectory, ".neofetch-"));
+  const stagedReadme = join(staging, "README.md");
   try {
     await Promise.all(files.map(([name, contents]) => writeFile(join(staging, name), contents)));
+    if (updatedReadme !== readme) await writeFile(stagedReadme, updatedReadme);
     await Promise.all(files.map(([name]) => rename(join(staging, name), join(assetDirectory, name))));
+    if (updatedReadme !== readme) await rename(stagedReadme, readmePath);
   } finally {
     await rm(staging, { recursive: true, force: true });
   }
