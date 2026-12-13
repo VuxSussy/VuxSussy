@@ -270,6 +270,33 @@ function render(theme, profile, portrait, stats, now) {
 </svg>\n`.replace(/[ \t]+$/gm, "");
 }
 
+function renderStreak(theme, { contributions, streak, longest }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="175" viewBox="0 0 760 175" role="img" aria-labelledby="title description">
+  <title id="title">GitHub contribution streaks</title>
+  <desc id="description">${number.format(contributions)} contributions in the last year. Current streak: ${streak} days. Longest streak: ${longest} days.</desc>
+  <rect x="0.5" y="0.5" width="759" height="174" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
+  <path d="M253 22v131 M507 22v131" stroke="${theme.rule}"/>
+  <circle cx="380" cy="68" r="41" fill="none" stroke="${theme.accent}" stroke-width="4"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="${theme.text}">
+    <g font-size="28" font-weight="700">
+      <text x="127" y="78">${number.format(contributions)}</text>
+      <text x="380" y="78" fill="${theme.portrait[4]}">${number.format(streak)}</text>
+      <text x="633" y="78">${number.format(longest)}</text>
+    </g>
+    <g font-size="14" font-weight="600">
+      <text x="127" y="127">Total contributions</text>
+      <text x="380" y="127" fill="${theme.portrait[4]}">Current streak</text>
+      <text x="633" y="127">Longest streak</text>
+    </g>
+    <g font-size="12" fill="${theme.muted}">
+      <text x="127" y="149">Last year</text>
+      <text x="380" y="149">${streak === 1 ? "day" : "days"}</text>
+      <text x="633" y="149">${longest === 1 ? "day" : "days"}</text>
+    </g>
+  </g>
+</svg>\n`;
+}
+
 async function main() {
   const [{ profile, repositories }, days] = await Promise.all([loadProfile(), loadContributionDays()]);
   const now = new Date();
@@ -280,8 +307,10 @@ async function main() {
     ...summarizeRepositories(repositories),
     ...summarizeContributions(days, now.toISOString().slice(0, 10)),
   };
-  const files = Object.entries(themes).map(([mode, theme]) =>
-    [`neofetch-${mode}.svg`, render(theme, profile, portrait, stats, now)]);
+  const files = Object.entries(themes).flatMap(([mode, theme]) => [
+    [`neofetch-${mode}.svg`, render(theme, profile, portrait, stats, now)],
+    [`github-streak-${mode}.svg`, renderStreak(theme, stats)],
+  ]);
 
   await mkdir(assetDirectory, { recursive: true });
   const staging = await mkdtemp(join(assetDirectory, ".neofetch-"));

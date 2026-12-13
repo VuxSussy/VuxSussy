@@ -69,9 +69,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DenverCoder1/github-readme-streak-stats"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=VuxSussy&amp;card_width=760&amp;card_height=175&amp;border_radius=14&amp;timezone=Asia%2FHo_Chi_Minh&amp;disable_animations=true&amp;background=10151D&amp;border=526C81&amp;stroke=566474&amp;ring=78C4FF&amp;fire=78C4FF&amp;currStreakNum=A3E9A9&amp;currStreakLabel=A3E9A9&amp;sideNums=E9F0F7&amp;sideLabels=E9F0F7&amp;dates=9AAABB" />
-    <img src="https://streak-stats.demolab.com/?user=VuxSussy&amp;card_width=760&amp;card_height=175&amp;border_radius=14&amp;timezone=Asia%2FHo_Chi_Minh&amp;disable_animations=true&amp;background=F6F9FA&amp;border=A3B8C8&amp;stroke=8597A4&amp;ring=17618F&amp;fire=17618F&amp;currStreakNum=27633B&amp;currStreakLabel=27633B&amp;sideNums=203243&amp;sideLabels=203243&amp;dates=4F6578" alt="VuxSussy’s total GitHub contributions, current streak, and longest streak" width="760" />
+  <a href="https://github.com/VuxSussy"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark.svg" />
+    <img src="./assets/github-streak-light.svg" alt="VuxSussy’s GitHub contributions, current streak, and longest streak in the last year." width="760" />
   </picture></a>
 </p>
 
