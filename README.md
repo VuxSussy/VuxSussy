@@ -58,9 +58,9 @@
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <a href="https://github.com/stats-organization/github-stats-extended"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=VuxSussy&amp;show_icons=true&amp;line_height=24&amp;custom_title=GitHub%20in%20numbers&amp;bg_color=10151D&amp;title_color=78C4FF&amp;text_color=E9F0F7&amp;icon_color=78C4FF&amp;border_color=526C81&amp;card_width=410&amp;border_radius=14&amp;disable_animations=true" />
-    <img src="https://github-stats-extended.vercel.app/api?username=VuxSussy&amp;show_icons=true&amp;line_height=24&amp;custom_title=GitHub%20in%20numbers&amp;bg_color=F6F9FA&amp;title_color=17618F&amp;text_color=203243&amp;icon_color=17618F&amp;border_color=A3B8C8&amp;card_width=410&amp;border_radius=14&amp;disable_animations=true" alt="Sussy’s GitHub stats: stars, commits, pull requests, issues, and repositories contributed to." width="410" />
+  <a href="https://github.com/VuxSussy?tab=repositories"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark.svg" />
+    <img src="./assets/github-numbers-light.svg" alt="Sussy’s GitHub stats: stars, commits, pull requests, issues, and repositories contributed to." width="410" />
   </picture></a>
   <a href="https://github.com/stats-organization/github-stats-extended"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=VuxSussy&amp;layout=compact&amp;langs_count=6&amp;custom_title=Top%20repository%20languages&amp;bg_color=10151D&amp;title_color=78C4FF&amp;text_color=E9F0F7&amp;border_color=526C81&amp;card_width=302&amp;border_radius=14&amp;disable_animations=true" />

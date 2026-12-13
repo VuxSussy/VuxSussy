@@ -8,6 +8,7 @@ const assetDirectory = fileURLToPath(new URL("../assets/", import.meta.url));
 const number = new Intl.NumberFormat("en-US");
 const portraitWidth = 48;
 const portraitHeight = 29;
+const token = process.env.GH_TOKEN?.trim() || process.env.GITHUB_TOKEN?.trim();
 
 const themes = {
   dark: {
@@ -23,7 +24,6 @@ const themes = {
 };
 
 async function github(path) {
-  const token = process.env.GH_TOKEN?.trim() || process.env.GITHUB_TOKEN?.trim();
   const headers = { accept: "application/vnd.github+json", "user-agent": "vuxsussy-profile-neofetch" };
   const url = `https://api.github.com${path}`;
   const request = (requestHeaders) => fetch(url, {
@@ -38,6 +38,41 @@ async function github(path) {
   }
   if (!response.ok) throw new Error(`GitHub REST ${path} returned HTTP ${response.status}.`);
   return response.json();
+}
+
+async function loadPublicActivity() {
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    signal: AbortSignal.timeout(20_000),
+    body: JSON.stringify({
+      query: `query ($login: String!, $pullRequests: String!, $issues: String!) {
+        user(login: $login) {
+          contributionsCollection { totalCommitContributions }
+          repositoriesContributedTo(first: 1, privacy: PUBLIC, includeUserRepositories: false,
+            contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+        }
+        pullRequests: search(type: ISSUE, query: $pullRequests) { issueCount }
+        issues: search(type: ISSUE, query: $issues) { issueCount }
+      }`,
+      variables: {
+        login,
+        pullRequests: `author:${login} is:pr is:public`,
+        issues: `author:${login} is:issue is:public`,
+      },
+    }),
+  });
+  if (!response.ok) throw new Error(`GitHub GraphQL returned HTTP ${response.status}.`);
+  const { data, errors } = await response.json();
+  if (errors?.length || !data?.user) {
+    throw new Error(`Could not load GitHub activity: ${errors?.map(({ message }) => message).join(", ") || "user missing"}.`);
+  }
+  return {
+    commits: data.user.contributionsCollection.totalCommitContributions,
+    contributedTo: data.user.repositoriesContributedTo.totalCount,
+    pullRequests: data.pullRequests.issueCount,
+    issues: data.issues.issueCount,
+  };
 }
 
 async function loadProfile() {
@@ -270,6 +305,29 @@ function render(theme, profile, portrait, stats, now) {
 </svg>\n`.replace(/[ \t]+$/gm, "");
 }
 
+function renderNumbers(theme, { stars }, { commits, contributedTo, pullRequests, issues }) {
+  const rows = [
+    ["Stars earned", stars],
+    ["Commits · last year", commits],
+    ["Pull requests opened", pullRequests],
+    ["Issues opened", issues],
+    ["Repositories contributed to · last year", contributedTo],
+  ];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="188" viewBox="0 0 410 188" role="img" aria-labelledby="title description">
+  <title id="title">GitHub in numbers</title>
+  <desc id="description">${rows.map(([label, value]) => `${xml(label)}: ${number.format(value)}`).join(". ")}.</desc>
+  <rect x="0.5" y="0.5" width="409" height="187" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
+  <g font-family="system-ui, sans-serif" fill="${theme.text}" font-size="13">
+    <text x="25" y="35" fill="${theme.accent}" font-size="17" font-weight="700">GitHub in numbers</text>
+    ${rows.map(([label, value], index) => {
+      const y = 66 + index * 24;
+      return `<text x="25" y="${y}">${xml(label)}</text>
+    <text x="385" y="${y}" text-anchor="end" font-weight="700">${number.format(value)}</text>`;
+    }).join("\n    ")}
+  </g>
+</svg>\n`;
+}
+
 function renderStreak(theme, { contributions, streak, longest }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="175" viewBox="0 0 760 175" role="img" aria-labelledby="title description">
   <title id="title">GitHub contribution streaks</title>
@@ -298,7 +356,12 @@ function renderStreak(theme, { contributions, streak, longest }) {
 }
 
 async function main() {
-  const [{ profile, repositories }, days] = await Promise.all([loadProfile(), loadContributionDays()]);
+  const [{ profile, repositories }, days, activity] = await Promise.all([
+    loadProfile(),
+    loadContributionDays(),
+    token ? loadPublicActivity() : null,
+  ]);
+  if (!activity) console.warn("Set GH_TOKEN or GITHUB_TOKEN to also refresh GitHub in numbers.");
   const now = new Date();
   const avatar = new URL(profile.avatar_url);
   avatar.searchParams.set("s", "256");
@@ -310,6 +373,7 @@ async function main() {
   const files = Object.entries(themes).flatMap(([mode, theme]) => [
     [`neofetch-${mode}.svg`, render(theme, profile, portrait, stats, now)],
     [`github-streak-${mode}.svg`, renderStreak(theme, stats)],
+    ...(activity ? [[`github-numbers-${mode}.svg`, renderNumbers(theme, stats, activity)]] : []),
   ]);
 
   await mkdir(assetDirectory, { recursive: true });
