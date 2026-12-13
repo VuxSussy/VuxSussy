@@ -2,7 +2,7 @@ name: Refresh Neofetch
 
 on:
   schedule:
-    - cron: '17 0-16 * * *'
+    - cron: '17,47 0-16 * * *'
   workflow_dispatch:
 
 permissions:
