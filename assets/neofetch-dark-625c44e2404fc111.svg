@@ -80,7 +80,7 @@
     <text x="753.5" y="486" text-anchor="end">12</text>
     <text x="783.5" y="486" fill="#78c4ff">Stars:</text>
     <path d="M851.15 482H1057.275" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="486" text-anchor="end">27</text>
+    <text x="1087" y="486" text-anchor="end">29</text>
     <text x="450" y="513" fill="#78c4ff">Followers:</text>
     <path d="M558.65 509H734.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
     <text x="753.5" y="513" text-anchor="end">0</text>
