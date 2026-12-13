@@ -40,7 +40,7 @@ async function github(path) {
   return response.json();
 }
 
-async function loadPublicActivity() {
+async function loadGitHubActivity() {
   const response = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
@@ -49,6 +49,11 @@ async function loadPublicActivity() {
       query: `query ($login: String!, $pullRequests: String!, $issues: String!) {
         user(login: $login) {
           contributionsCollection {
+            restrictedContributionsCount
+            contributionCalendar {
+              totalContributions
+              weeks { contributionDays { date contributionCount } }
+            }
             commits: commitContributionsByRepository(maxRepositories: 100) {
               repository { ...RepositoryVisibility }
               contributions { totalCount }
@@ -80,7 +85,12 @@ async function loadPublicActivity() {
   if (errors?.length || !data?.user) {
     throw new Error(`Could not load GitHub activity: ${errors?.map(({ message }) => message).join(", ") || "user missing"}.`);
   }
-  const { commits, issues, pullRequests, reviews } = data.user.contributionsCollection;
+  const { commits, issues, pullRequests, reviews, contributionCalendar, restrictedContributionsCount } =
+    data.user.contributionsCollection;
+  const days = contributionCalendar.weeks.flatMap(({ contributionDays }) => contributionDays);
+  if (!days.length || days.reduce((total, day) => total + day.contributionCount, 0) !== contributionCalendar.totalContributions) {
+    throw new Error("GitHub contribution calendar did not match its reported total.");
+  }
   const publicCommits = commits.filter(({ repository }) => repository.visibility === "PUBLIC");
   const publicRepositories = new Set(
     [...publicCommits, ...issues, ...pullRequests, ...reviews]
@@ -89,6 +99,8 @@ async function loadPublicActivity() {
       .map(({ id }) => id),
   );
   return {
+    days,
+    privateContributions: restrictedContributionsCount,
     commits: publicCommits.reduce((total, entry) => total + entry.contributions.totalCount, 0),
     contributedTo: publicRepositories.size,
     pullRequests: data.pullRequests.issueCount,
@@ -326,19 +338,20 @@ function render(theme, profile, portrait, stats, now) {
 </svg>\n`.replace(/[ \t]+$/gm, "");
 }
 
-function renderNumbers(theme, { stars, contributions }, { commits, contributedTo, pullRequests, issues }) {
+function renderNumbers(theme, { stars, contributions }, { privateContributions, commits, contributedTo, pullRequests, issues }) {
   const rows = [
     ["Profile contributions · last year", contributions],
+    ["Of which private or internal", privateContributions],
     ["Public commits · last year", commits],
     ["Public repos contributed to · last year", contributedTo],
     ["Public pull requests opened", pullRequests],
     ["Public issues opened", issues],
     ["Stars earned on public repos", stars],
   ];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="188" viewBox="0 0 410 188" role="img" aria-labelledby="title description">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="209" viewBox="0 0 410 209" role="img" aria-labelledby="title description">
   <title id="title">GitHub in numbers</title>
   <desc id="description">${rows.map(([label, value]) => `${xml(label)}: ${number.format(value)}`).join(". ")}.</desc>
-  <rect x="0.5" y="0.5" width="409" height="187" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
+  <rect x="0.5" y="0.5" width="409" height="208" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
   <g font-family="system-ui, sans-serif" fill="${theme.text}" font-size="13">
     <text x="25" y="35" fill="${theme.accent}" font-size="17" font-weight="700">GitHub in numbers</text>
     ${rows.map(([label, value], index) => {
@@ -378,24 +391,24 @@ function renderStreak(theme, { contributions, streak, longest }) {
 }
 
 async function main() {
-  const [{ profile, repositories }, days, activity] = await Promise.all([
+  const [{ profile, repositories }, contributionData] = await Promise.all([
     loadProfile(),
-    loadContributionDays(),
-    token ? loadPublicActivity() : null,
+    token ? loadGitHubActivity() : loadContributionDays().then((days) => ({ days })),
   ]);
-  if (!activity) console.warn("Set GH_TOKEN or GITHUB_TOKEN to also refresh GitHub in numbers.");
+  const { days } = contributionData;
+  if (!token) console.warn("Set GH_TOKEN or GITHUB_TOKEN to also refresh GitHub in numbers.");
   const now = new Date();
   const avatar = new URL(profile.avatar_url);
   avatar.searchParams.set("s", "256");
   const portrait = await loadPortrait(avatar);
   const stats = {
     ...summarizeRepositories(repositories),
-    ...summarizeContributions(days, now.toISOString().slice(0, 10)),
+    ...summarizeContributions(days, days.at(-1).date),
   };
   const files = Object.entries(themes).flatMap(([mode, theme]) => [
     [`neofetch-${mode}.svg`, render(theme, profile, portrait, stats, now)],
     [`github-streak-${mode}.svg`, renderStreak(theme, stats)],
-    ...(activity ? [[`github-numbers-${mode}.svg`, renderNumbers(theme, stats, activity)]] : []),
+    ...(token ? [[`github-numbers-${mode}.svg`, renderNumbers(theme, stats, contributionData)]] : []),
   ]);
 
   await mkdir(assetDirectory, { recursive: true });

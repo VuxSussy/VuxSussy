@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="410" height="188" viewBox="0 0 410 188" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="209" viewBox="0 0 410 209" role="img" aria-labelledby="title description">
   <title id="title">GitHub in numbers</title>
-  <desc id="description">Profile contributions · last year: 2,258. Public commits · last year: 359. Public repos contributed to · last year: 13. Public pull requests opened: 38. Public issues opened: 39. Stars earned on public repos: 27.</desc>
-  <rect x="0.5" y="0.5" width="409" height="187" rx="14" fill="#f6f9fa" stroke="#a3b8c8"/>
+  <desc id="description">Profile contributions · last year: 2,342. Of which private or internal: 1,885. Public commits · last year: 359. Public repos contributed to · last year: 13. Public pull requests opened: 38. Public issues opened: 39. Stars earned on public repos: 27.</desc>
+  <rect x="0.5" y="0.5" width="409" height="208" rx="14" fill="#f6f9fa" stroke="#a3b8c8"/>
   <g font-family="system-ui, sans-serif" fill="#203243" font-size="13">
     <text x="25" y="35" fill="#17618f" font-size="17" font-weight="700">GitHub in numbers</text>
     <text x="25" y="63">Profile contributions · last year</text>
-    <text x="385" y="63" text-anchor="end" font-weight="700">2,258</text>
-    <text x="25" y="84">Public commits · last year</text>
-    <text x="385" y="84" text-anchor="end" font-weight="700">359</text>
-    <text x="25" y="105">Public repos contributed to · last year</text>
-    <text x="385" y="105" text-anchor="end" font-weight="700">13</text>
-    <text x="25" y="126">Public pull requests opened</text>
-    <text x="385" y="126" text-anchor="end" font-weight="700">38</text>
-    <text x="25" y="147">Public issues opened</text>
-    <text x="385" y="147" text-anchor="end" font-weight="700">39</text>
-    <text x="25" y="168">Stars earned on public repos</text>
-    <text x="385" y="168" text-anchor="end" font-weight="700">27</text>
+    <text x="385" y="63" text-anchor="end" font-weight="700">2,342</text>
+    <text x="25" y="84">Of which private or internal</text>
+    <text x="385" y="84" text-anchor="end" font-weight="700">1,885</text>
+    <text x="25" y="105">Public commits · last year</text>
+    <text x="385" y="105" text-anchor="end" font-weight="700">359</text>
+    <text x="25" y="126">Public repos contributed to · last year</text>
+    <text x="385" y="126" text-anchor="end" font-weight="700">13</text>
+    <text x="25" y="147">Public pull requests opened</text>
+    <text x="385" y="147" text-anchor="end" font-weight="700">38</text>
+    <text x="25" y="168">Public issues opened</text>
+    <text x="385" y="168" text-anchor="end" font-weight="700">39</text>
+    <text x="25" y="189">Stars earned on public repos</text>
+    <text x="385" y="189" text-anchor="end" font-weight="700">27</text>
   </g>
 </svg>

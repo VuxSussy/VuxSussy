@@ -60,7 +60,7 @@
 <p align="center">
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark.svg" />
-    <img src="./assets/github-numbers-light.svg" alt="Sussy’s profile contributions and public repository statistics." width="410" />
+    <img src="./assets/github-numbers-light.svg" alt="Sussy’s profile contributions, including the private contribution count, and public repository statistics." width="410" />
   </picture></a>
   <a href="https://github.com/stats-organization/github-stats-extended"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=VuxSussy&amp;layout=compact&amp;langs_count=6&amp;custom_title=Top%20repository%20languages&amp;bg_color=10151D&amp;title_color=78C4FF&amp;text_color=E9F0F7&amp;border_color=526C81&amp;card_width=302&amp;border_radius=14&amp;disable_animations=true" />
