@@ -5,7 +5,7 @@
   </picture>
 </div>
 
-<h1 align="center">Hi, I’m Sussy</h1>
+<h1 align="center">Hi, I’m Sussy 👋</h1>
 
 <p align="center">
   <strong>Design-minded developer and agent wrangler.</strong><br />
@@ -24,7 +24,7 @@
   <img src="./assets/separator-still.svg" alt="" width="100%" />
 </picture>
 
-## About me
+## 👨‍💻 About me
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark.svg" />
@@ -36,7 +36,7 @@
   <img src="./assets/separator-still.svg" alt="" width="100%" />
 </picture>
 
-## Side projects
+## 🛠️ Side projects
 
 <table>
   <tr>
@@ -58,7 +58,7 @@
   <img src="./assets/separator-still.svg" alt="" width="100%" />
 </picture>
 
-## GitHub Analytics
+## 📊 GitHub Analytics
 
 <p align="center">
   <a href="https://github.com/stats-organization/github-stats-extended">
@@ -82,21 +82,13 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Ashutosh00710/github-readme-activity-graph">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=VuxSussy&amp;custom_title=Contributions%20in%20the%20last%2031%20days&amp;area=true&amp;radius=14&amp;height=290&amp;bg_color=29184B&amp;border_color=7654B8&amp;color=EADFFF&amp;title_color=F2E8FF&amp;line=BFA2FF&amp;point=8EE3C6&amp;area_color=7654B8" />
-      <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=VuxSussy&amp;custom_title=Contributions%20in%20the%20last%2031%20days&amp;area=true&amp;radius=14&amp;height=290&amp;bg_color=F8F4FF&amp;border_color=BCA7EC&amp;color=42267B&amp;title_color=42267B&amp;line=6942C1&amp;point=087B69&amp;area_color=C6B3EF" alt="Daily GitHub contributions for VuxSussy over the last 31 days" width="760" />
-    </picture>
-  </a>
-</p>
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/SIMARSINGHRAYAT/SIMARSINGHRAYAT/9535169f572971ffe427c0bab7b1c53c62787f98/assets/separator.svg" />
   <img src="./assets/separator-still.svg" alt="" width="100%" />
 </picture>
 
-## Pet the cat 🐾
+## 🐾 Meow
 
 <p align="center">
   <picture>
@@ -104,3 +96,14 @@
     <img src="./assets/cat-break.webp" alt="A gray cat reaches toward the camera with its paws" width="480" />
   </picture>
 </p>
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/SIMARSINGHRAYAT/SIMARSINGHRAYAT/9535169f572971ffe427c0bab7b1c53c62787f98/assets/separator.svg" />
+  <img src="./assets/separator-still.svg" alt="" width="100%" />
+</picture>
+
+<div align="center">
+
+<sub>⭐ Thanks for stopping by! ⭐</sub>
+
+</div>
