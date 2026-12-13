@@ -148,8 +148,7 @@ function summarizeRepositories(repositories) {
   }
   const languages = [...bytesByLanguage.entries()]
     .sort(([nameA, bytesA], [nameB, bytesB]) => bytesB - bytesA || nameA.localeCompare(nameB, "en"))
-    .slice(0, 4)
-    .map(([name]) => name);
+    .slice(0, 6);
   return { stars, languages, repos: repositories.length };
 }
 
@@ -287,7 +286,7 @@ function render(theme, profile, portrait, stats, now) {
     ${row("Role", "Design-minded developer · agent wrangler", 151)}
     ${row("Host", [profile.company, profile.location].filter(Boolean).join(" · ") || "GitHub", 179)}
     ${row("Uptime", uptime(profile.created_at, now), 207)}
-    ${row("Languages", stats.languages.join(", ") || "—", 235)}
+    ${row("Languages", stats.languages.slice(0, 4).map(([name]) => name).join(", ") || "—", 235)}
     ${group("About", 282)}
     ${bio.map((line, index) => `<text x="${info}" y="${313 + index * 25}">${xml(line)}</text>`).join("\n    ")}
     ${group("Contact", contactY)}
@@ -351,6 +350,41 @@ function renderStreak(theme, { contributions, streak, longest }) {
 </svg>\n`;
 }
 
+function renderLanguages(theme, { languages }) {
+  const colors = ["#00a9f0", "#e44d26", "#3572a5", "#2b7489", "#e75083", "#7359b8"];
+  const total = languages.reduce((sum, [, bytes]) => sum + bytes, 0);
+  let x = 25;
+  const entries = languages.map(([name, bytes], index) => {
+    const share = bytes / total;
+    const width = share * 328;
+    const entry = { name, share, width, x, color: colors[index] };
+    x += width;
+    return entry;
+  });
+  const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+  const description = entries.map(({ name, share }) => `${xml(name)} ${percent.format(share)}`).join(", ");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="378" height="190" viewBox="0 0 378 190" role="img" aria-labelledby="title description">
+  <title id="title">Top repository languages</title>
+  <desc id="description">${description || "No language data yet."}</desc>
+  <rect x="0.5" y="0.5" width="377" height="189" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
+  <path d="M25 49H353" fill="none" stroke="${theme.rule}" opacity="0.55"/>
+  <defs><clipPath id="bar"><rect x="25" y="65" width="328" height="10" rx="5"/></clipPath></defs>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="${theme.text}">
+    <text x="25" y="33" fill="${theme.accent}" font-size="19" font-weight="700">Top repository languages</text>
+    <g clip-path="url(#bar)">
+      ${entries.map(({ x, width, color }) => `<rect x="${x}" y="65" width="${width}" height="10" fill="${color}"/>`).join("\n      ")}
+    </g>
+    ${entries.map(({ name, color, share }, index) => {
+      const left = index < 3 ? 25 : 195;
+      const y = 106 + (index % 3) * 24;
+      return `<circle cx="${left + 4}" cy="${y - 4}" r="4" fill="${color}"/>
+    <text x="${left + 15}" y="${y}">${xml(clip(name, 15))}</text>
+    <text x="${left + 158}" y="${y}" fill="${theme.muted}" text-anchor="end">${percent.format(share)}</text>`;
+    }).join("\n    ")}${entries.length ? "" : `\n    <text x="25" y="106" fill="${theme.muted}">No language data yet</text>`}
+  </g>
+</svg>\n`;
+}
+
 async function main() {
   const [{ profile, repositories }, days] = await Promise.all([
     loadProfile(),
@@ -368,6 +402,7 @@ async function main() {
     [`neofetch-${mode}`, render(theme, profile, portrait, stats, now)],
     [`github-streak-${mode}`, renderStreak(theme, stats)],
     [`github-numbers-${mode}`, renderNumbers(theme, stats)],
+    [`github-languages-${mode}`, renderLanguages(theme, stats)],
   ]);
   const readme = await readFile(readmePath, "utf8");
   let updatedReadme = readme;
@@ -398,7 +433,7 @@ async function main() {
       await rename(stagedReadme, readmePath);
       // Keep both snapshots available while GitHub refreshes the profile HTML.
       const assets = await readdir(assetDirectory);
-      const generatedImage = /^(?:neofetch|github-streak|github-numbers)-(?:dark|light)(?:-[a-f0-9]{16})?\.svg$/;
+      const generatedImage = /^(?:neofetch|github-streak|github-numbers|github-languages)-(?:dark|light)(?:-[a-f0-9]{16})?\.svg$/;
       const obsolete = assets.filter((name) => generatedImage.test(name) && !retainedImages.has(name));
       await Promise.all(obsolete.map((name) => rm(join(assetDirectory, name))));
     }

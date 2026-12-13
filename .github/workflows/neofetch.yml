@@ -2,7 +2,7 @@ name: Refresh Neofetch
 
 on:
   schedule:
-    - cron: '2,17,32,47 0-16 * * *'
+    - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit refreshed cards
         run: |
-          git add -A -- README.md 'assets/neofetch-*.svg' 'assets/github-streak-*.svg' 'assets/github-numbers-*.svg'
+          git add -A -- README.md 'assets/neofetch-*.svg' 'assets/github-streak-*.svg' 'assets/github-numbers-*.svg' 'assets/github-languages-*.svg'
           if git diff --cached --quiet; then
             exit 0
           fi

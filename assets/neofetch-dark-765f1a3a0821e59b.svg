@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="653" viewBox="0 0 1120 653" role="img" aria-labelledby="title description">
   <title id="title">Sussy’s Neofetch profile</title>
-  <desc id="description">Green ASCII avatar and GitHub profile for VuxSussy. 2484 contributions on 348 active days in the last year.</desc>
+  <desc id="description">Green ASCII avatar and GitHub profile for VuxSussy. 3280 contributions on 348 active days in the last year.</desc>
   <rect x="0.5" y="0.5" width="1119" height="652" rx="15" fill="#10151d" stroke="#526c81"/>
   <g fill="#e9f0f7" font-family="Menlo, Consolas, Liberation Mono, monospace" font-size="17">
     <text x="33" y="45" xml:space="preserve"><tspan fill="#78c4ff" font-weight="700">vuxsussy@github:~$</tspan> neofetch</text>
@@ -54,8 +54,8 @@
     <text x="1087" y="207" text-anchor="end">1 year, 3 months on GitHub</text>
 
     <text x="450" y="235" fill="#78c4ff">Languages:</text>
-    <path d="M558.65 231H770.2750000000001" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="235" text-anchor="end">Luau, HTML, Python, TypeScript</text>
+    <path d="M558.65 231H842.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="1087" y="235" text-anchor="end">Luau, HTML, Python, C++</text>
 
     <text x="450" y="282" fill="#78c4ff" font-weight="700">About</text>
     <path d="M511.5 277H1087" stroke="#566474"/>
@@ -77,7 +77,7 @@
 
     <text x="450" y="486" fill="#78c4ff">Repos:</text>
     <path d="M517.65 482H723.775" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="753.5" y="486" text-anchor="end">12</text>
+    <text x="753.5" y="486" text-anchor="end">11</text>
     <text x="783.5" y="486" fill="#78c4ff">Stars:</text>
     <path d="M851.15 482H1057.275" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
     <text x="1087" y="486" text-anchor="end">29</text>
@@ -89,7 +89,7 @@
     <text x="1087" y="513" text-anchor="end">0</text>
     <text x="450" y="540" fill="#78c4ff">Contributions:</text>
     <path d="M599.65 536H693.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="753.5" y="540" text-anchor="end">2,484</text>
+    <text x="753.5" y="540" text-anchor="end">3,280</text>
     <text x="783.5" y="540" fill="#78c4ff">Active days:</text>
     <path d="M912.65 536H1047.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
     <text x="1087" y="540" text-anchor="end">348</text>
