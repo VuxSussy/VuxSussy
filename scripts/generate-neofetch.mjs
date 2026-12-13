@@ -48,13 +48,26 @@ async function loadPublicActivity() {
     body: JSON.stringify({
       query: `query ($login: String!, $pullRequests: String!, $issues: String!) {
         user(login: $login) {
-          contributionsCollection { totalCommitContributions }
-          repositoriesContributedTo(first: 1, privacy: PUBLIC, includeUserRepositories: false,
-            contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+          contributionsCollection {
+            commits: commitContributionsByRepository(maxRepositories: 100) {
+              repository { ...RepositoryVisibility }
+              contributions { totalCount }
+            }
+            issues: issueContributionsByRepository(maxRepositories: 100) {
+              repository { ...RepositoryVisibility }
+            }
+            pullRequests: pullRequestContributionsByRepository(maxRepositories: 100) {
+              repository { ...RepositoryVisibility }
+            }
+            reviews: pullRequestReviewContributionsByRepository(maxRepositories: 100) {
+              repository { ...RepositoryVisibility }
+            }
+          }
         }
         pullRequests: search(type: ISSUE, query: $pullRequests) { issueCount }
         issues: search(type: ISSUE, query: $issues) { issueCount }
-      }`,
+      }
+      fragment RepositoryVisibility on Repository { id visibility }`,
       variables: {
         login,
         pullRequests: `author:${login} is:pr is:public`,
@@ -67,9 +80,17 @@ async function loadPublicActivity() {
   if (errors?.length || !data?.user) {
     throw new Error(`Could not load GitHub activity: ${errors?.map(({ message }) => message).join(", ") || "user missing"}.`);
   }
+  const { commits, issues, pullRequests, reviews } = data.user.contributionsCollection;
+  const publicCommits = commits.filter(({ repository }) => repository.visibility === "PUBLIC");
+  const publicRepositories = new Set(
+    [...publicCommits, ...issues, ...pullRequests, ...reviews]
+      .map(({ repository }) => repository)
+      .filter(({ visibility }) => visibility === "PUBLIC")
+      .map(({ id }) => id),
+  );
   return {
-    commits: data.user.contributionsCollection.totalCommitContributions,
-    contributedTo: data.user.repositoriesContributedTo.totalCount,
+    commits: publicCommits.reduce((total, entry) => total + entry.contributions.totalCount, 0),
+    contributedTo: publicRepositories.size,
     pullRequests: data.pullRequests.issueCount,
     issues: data.issues.issueCount,
   };
@@ -305,13 +326,14 @@ function render(theme, profile, portrait, stats, now) {
 </svg>\n`.replace(/[ \t]+$/gm, "");
 }
 
-function renderNumbers(theme, { stars }, { commits, contributedTo, pullRequests, issues }) {
+function renderNumbers(theme, { stars, contributions }, { commits, contributedTo, pullRequests, issues }) {
   const rows = [
-    ["Stars earned", stars],
-    ["Commits · last year", commits],
-    ["Pull requests opened", pullRequests],
-    ["Issues opened", issues],
-    ["Repositories contributed to · last year", contributedTo],
+    ["Profile contributions · last year", contributions],
+    ["Public commits · last year", commits],
+    ["Public repos contributed to · last year", contributedTo],
+    ["Public pull requests opened", pullRequests],
+    ["Public issues opened", issues],
+    ["Stars earned on public repos", stars],
   ];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="188" viewBox="0 0 410 188" role="img" aria-labelledby="title description">
   <title id="title">GitHub in numbers</title>
@@ -320,7 +342,7 @@ function renderNumbers(theme, { stars }, { commits, contributedTo, pullRequests,
   <g font-family="system-ui, sans-serif" fill="${theme.text}" font-size="13">
     <text x="25" y="35" fill="${theme.accent}" font-size="17" font-weight="700">GitHub in numbers</text>
     ${rows.map(([label, value], index) => {
-      const y = 66 + index * 24;
+      const y = 63 + index * 21;
       return `<text x="25" y="${y}">${xml(label)}</text>
     <text x="385" y="${y}" text-anchor="end" font-weight="700">${number.format(value)}</text>`;
     }).join("\n    ")}
