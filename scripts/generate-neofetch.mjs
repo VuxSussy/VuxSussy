@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -7,7 +7,6 @@ import sharp from "sharp";
 const login = "VuxSussy";
 const assetDirectory = fileURLToPath(new URL("../assets/", import.meta.url));
 const readmePath = fileURLToPath(new URL("../README.md", import.meta.url));
-const rawAssets = "https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/";
 const number = new Intl.NumberFormat("en-US");
 const portraitWidth = 48;
 const portraitHeight = 29;
@@ -365,19 +364,28 @@ async function main() {
     ...summarizeRepositories(repositories),
     ...summarizeContributions(days, days.at(-1).date),
   };
-  const files = Object.entries(themes).flatMap(([mode, theme]) => [
-    [`neofetch-${mode}.svg`, render(theme, profile, portrait, stats, now)],
-    [`github-streak-${mode}.svg`, renderStreak(theme, stats)],
-    [`github-numbers-${mode}.svg`, renderNumbers(theme, stats)],
+  const cards = Object.entries(themes).flatMap(([mode, theme]) => [
+    [`neofetch-${mode}`, render(theme, profile, portrait, stats, now)],
+    [`github-streak-${mode}`, renderStreak(theme, stats)],
+    [`github-numbers-${mode}`, renderNumbers(theme, stats)],
   ]);
   const readme = await readFile(readmePath, "utf8");
   let updatedReadme = readme;
-  for (const [name, contents] of files) {
+  const retainedImages = new Set();
+  const files = cards.map(([card, contents]) => {
     const version = createHash("sha256").update(contents).digest("hex").slice(0, 16);
-    const url = `${rawAssets}${name}?v=${version}`;
-    const image = new RegExp(`(src(?:set)?=")(?:\\./|https://raw\\.githubusercontent\\.com/VuxSussy/VuxSussy/refs/heads/main/)assets/${name.replace(".", "\\.")}(?:\\?v=[a-f0-9]+)?"`, "g");
-    updatedReadme = updatedReadme.replace(image, (_match, attribute) => `${attribute}${url}"`);
-  }
+    const name = `${card}-${version}.svg`;
+    const image = new RegExp(
+      `(src(?:set)?=")(?:\\./|https://raw\\.githubusercontent\\.com/VuxSussy/VuxSussy/refs/heads/main/)assets/(${card}(?:-[a-f0-9]{16})?\\.svg)(?:\\?v=[a-f0-9]+)?"`,
+      "g",
+    );
+    retainedImages.add(name);
+    updatedReadme = updatedReadme.replace(image, (_match, attribute, previousName) => {
+      retainedImages.add(previousName);
+      return `${attribute}./assets/${name}"`;
+    });
+    return [name, contents];
+  });
 
   await mkdir(assetDirectory, { recursive: true });
   const staging = await mkdtemp(join(assetDirectory, ".neofetch-"));
@@ -386,7 +394,14 @@ async function main() {
     await Promise.all(files.map(([name, contents]) => writeFile(join(staging, name), contents)));
     if (updatedReadme !== readme) await writeFile(stagedReadme, updatedReadme);
     await Promise.all(files.map(([name]) => rename(join(staging, name), join(assetDirectory, name))));
-    if (updatedReadme !== readme) await rename(stagedReadme, readmePath);
+    if (updatedReadme !== readme) {
+      await rename(stagedReadme, readmePath);
+      // Keep both snapshots available while GitHub refreshes the profile HTML.
+      const assets = await readdir(assetDirectory);
+      const generatedImage = /^(?:neofetch|github-streak|github-numbers)-(?:dark|light)(?:-[a-f0-9]{16})?\.svg$/;
+      const obsolete = assets.filter((name) => generatedImage.test(name) && !retainedImages.has(name));
+      await Promise.all(obsolete.map((name) => rm(join(assetDirectory, name))));
+    }
   } finally {
     await rm(staging, { recursive: true, force: true });
   }

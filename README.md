@@ -24,8 +24,8 @@
 ## 👨‍💻 About me
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/neofetch-dark.svg?v=7944976a70eb383c" />
-  <img src="https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/neofetch-light.svg?v=e707c196c2e3bfc7" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark-fca775ea38272750.svg" />
+  <img src="./assets/neofetch-light-6ee3c12f21a2eee8.svg" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
 </picture>
 
 <picture>
@@ -59,8 +59,8 @@
 
 <p align="center">
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/github-numbers-dark.svg?v=4302a0f4a6d60f19" />
-    <img src="https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/github-numbers-light.svg?v=37b05909cdf2eae4" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark-702d6dd1cad7c4cc.svg" />
+    <img src="./assets/github-numbers-light-cb52daf65cee6254.svg" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
   </picture></a>
   <a href="https://github.com/stats-organization/github-stats-extended"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=VuxSussy&amp;layout=compact&amp;langs_count=6&amp;custom_title=Top%20repository%20languages&amp;bg_color=10151D&amp;title_color=78C4FF&amp;text_color=E9F0F7&amp;border_color=526C81&amp;card_width=328&amp;border_radius=14&amp;disable_animations=true" />
@@ -70,8 +70,8 @@
 
 <p align="center">
   <a href="https://github.com/VuxSussy"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/github-streak-dark.svg?v=14f3a2f66654e06d" />
-    <img src="https://raw.githubusercontent.com/VuxSussy/VuxSussy/refs/heads/main/assets/github-streak-light.svg?v=7f61fbd9bbd5d7ef" alt="VuxSussy’s GitHub contributions, current streak, and longest streak in the last year." width="760" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark-5bce1d8ac9333dc9.svg" />
+    <img src="./assets/github-streak-light-1378c115d12066ef.svg" alt="VuxSussy’s GitHub contributions, current streak, and longest streak in the last year." width="760" />
   </picture></a>
 </p>
 
