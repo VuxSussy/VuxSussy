@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 16" width="900" height="16">
+  <defs>
+    <linearGradient id="accent">
+      <stop stop-color="#8370b1" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#8370b1" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#9275d3"/>
+      <stop offset=".75" stop-color="#8370b1" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#8370b1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 8h900" fill="none" stroke="url(#accent)" stroke-width="2"/>
+</svg>

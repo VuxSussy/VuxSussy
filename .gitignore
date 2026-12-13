@@ -3,3 +3,6 @@
 .agents/
 *.agent
 *.agent.md
+
+# Neofetch generator dependencies
+node_modules/

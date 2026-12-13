@@ -1,0 +1,10 @@
+{
+  "name": "vuxsussy-profile",
+  "private": true,
+  "scripts": {
+    "generate:neofetch": "node scripts/generate-neofetch.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
