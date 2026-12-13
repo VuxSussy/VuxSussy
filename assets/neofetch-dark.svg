@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="661" viewBox="0 0 1120 661" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="653" viewBox="0 0 1120 653" role="img" aria-labelledby="title description">
   <title id="title">Sussy’s Neofetch profile</title>
-  <desc id="description">Green ASCII avatar and GitHub profile for VuxSussy. 559 contributions on 57 active days in the last year.</desc>
-  <rect x="0.5" y="0.5" width="1119" height="660" rx="15" fill="#10151d" stroke="#526c81"/>
+  <desc id="description">Green ASCII avatar and GitHub profile for VuxSussy. 2003 contributions on 347 active days in the last year.</desc>
+  <rect x="0.5" y="0.5" width="1119" height="652" rx="15" fill="#10151d" stroke="#526c81"/>
   <g fill="#e9f0f7" font-family="Menlo, Consolas, Liberation Mono, monospace" font-size="17">
     <text x="33" y="45" xml:space="preserve"><tspan fill="#78c4ff" font-weight="700">vuxsussy@github:~$</tspan> neofetch</text>
     <g font-size="13"><text x="33" y="129" xml:space="preserve"><tspan fill="#45945b">           .</tspan><tspan fill="#69c884">+</tspan><tspan fill="#55af70">:</tspan><tspan fill="#a3e9a9">%</tspan><tspan fill="#69c884">=</tspan><tspan fill="#45945b">,</tspan><tspan fill="#55af70">:</tspan><tspan fill="#45945b">,,,,,,,,,</tspan><tspan fill="#55af70">:;;;:</tspan><tspan fill="#45945b">,,</tspan><tspan fill="#55af70">:</tspan><tspan fill="#45945b">.            </tspan></text>
@@ -60,47 +60,46 @@
     <text x="450" y="282" fill="#78c4ff" font-weight="700">About</text>
     <path d="M511.5 277H1087" stroke="#566474"/>
     <text x="450" y="313">Software Engineering - UIT - VNUHCM</text>
-    <text x="450" y="338">Building tools for human-led AI workflows</text>
 
-    <text x="450" y="372" fill="#78c4ff" font-weight="700">Contact</text>
-    <path d="M532 367H1087" stroke="#566474"/>
+    <text x="450" y="347" fill="#78c4ff" font-weight="700">Contact</text>
+    <path d="M532 342H1087" stroke="#566474"/>
 
-    <text x="450" y="402" fill="#78c4ff">GitHub:</text>
-    <path d="M527.9 398H883.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="402" text-anchor="end">github.com/VuxSussy</text>
+    <text x="450" y="377" fill="#78c4ff">GitHub:</text>
+    <path d="M527.9 373H883.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="1087" y="377" text-anchor="end">github.com/VuxSussy</text>
 
-    <text x="450" y="430" fill="#78c4ff">Website:</text>
-    <path d="M538.15 426H883.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="430" text-anchor="end">sussydev.vercel.app</text>
+    <text x="450" y="405" fill="#78c4ff">Website:</text>
+    <path d="M538.15 401H883.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="1087" y="405" text-anchor="end">sussydev.vercel.app</text>
 
-    <text x="450" y="481" fill="#78c4ff" font-weight="700">GitHub stats · 1 year of activity</text>
-    <path d="M798.5 476H1087" stroke="#566474"/>
+    <text x="450" y="456" fill="#78c4ff" font-weight="700">GitHub stats · 1 year of activity</text>
+    <path d="M798.5 451H1087" stroke="#566474"/>
 
-    <text x="450" y="511" fill="#78c4ff">Repos:</text>
-    <path d="M517.65 507H723.775" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="753.5" y="511" text-anchor="end">12</text>
-    <text x="783.5" y="511" fill="#78c4ff">Stars:</text>
-    <path d="M851.15 507H1057.275" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="511" text-anchor="end">27</text>
-    <text x="450" y="538" fill="#78c4ff">Followers:</text>
-    <path d="M558.65 534H734.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="753.5" y="538" text-anchor="end">0</text>
-    <text x="783.5" y="538" fill="#78c4ff">Following:</text>
-    <path d="M892.15 534H1067.525" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="538" text-anchor="end">0</text>
-    <text x="450" y="565" fill="#78c4ff">Contributions:</text>
-    <path d="M599.65 561H713.525" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="753.5" y="565" text-anchor="end">559</text>
-    <text x="783.5" y="565" fill="#78c4ff">Active days:</text>
-    <path d="M912.65 561H1057.275" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="565" text-anchor="end">57</text>
-    <text x="450" y="592" fill="#78c4ff">Streak:</text>
-    <path d="M527.9 588H723.775" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="753.5" y="592" text-anchor="end">0d</text>
-    <text x="783.5" y="592" fill="#78c4ff">Best streak:</text>
-    <path d="M912.65 588H1047.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <text x="1087" y="592" text-anchor="end">14d</text>
-    <path d="M768.5 495v103" stroke="#566474"/>
-    <text x="33" y="635" xml:space="preserve"><tspan fill="#78c4ff" font-weight="700">vuxsussy@github:~$</tspan> <tspan fill="#78c4ff">▌</tspan></text>
+    <text x="450" y="486" fill="#78c4ff">Repos:</text>
+    <path d="M517.65 482H723.775" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="753.5" y="486" text-anchor="end">12</text>
+    <text x="783.5" y="486" fill="#78c4ff">Stars:</text>
+    <path d="M851.15 482H1057.275" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="1087" y="486" text-anchor="end">27</text>
+    <text x="450" y="513" fill="#78c4ff">Followers:</text>
+    <path d="M558.65 509H734.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="753.5" y="513" text-anchor="end">0</text>
+    <text x="783.5" y="513" fill="#78c4ff">Following:</text>
+    <path d="M892.15 509H1067.525" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="1087" y="513" text-anchor="end">0</text>
+    <text x="450" y="540" fill="#78c4ff">Contributions:</text>
+    <path d="M599.65 536H693.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="753.5" y="540" text-anchor="end">2,003</text>
+    <text x="783.5" y="540" fill="#78c4ff">Active days:</text>
+    <path d="M912.65 536H1047.025" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="1087" y="540" text-anchor="end">347</text>
+    <text x="450" y="567" fill="#78c4ff">Streak:</text>
+    <path d="M527.9 563H703.275" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="753.5" y="567" text-anchor="end">347d</text>
+    <text x="783.5" y="567" fill="#78c4ff">Best streak:</text>
+    <path d="M912.65 563H1036.775" stroke="#9aaabb" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="1087" y="567" text-anchor="end">347d</text>
+    <path d="M768.5 470v103" stroke="#566474"/>
+    <text x="33" y="627" xml:space="preserve"><tspan fill="#78c4ff" font-weight="700">vuxsussy@github:~$</tspan> <tspan fill="#78c4ff">▌</tspan></text>
   </g>
 </svg>
