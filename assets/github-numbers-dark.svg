@@ -1,22 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="410" height="209" viewBox="0 0 410 209" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="190" viewBox="0 0 378 190" role="img" aria-labelledby="title description">
   <title id="title">GitHub in numbers</title>
-  <desc id="description">Profile contributions · last year: 2,349. Of which private or internal: 1,891. Public commits · last year: 360. Public repos contributed to · last year: 13. Public pull requests opened: 38. Public issues opened: 39. Stars earned on public repos: 27.</desc>
-  <rect x="0.5" y="0.5" width="409" height="208" rx="14" fill="#10151d" stroke="#526c81"/>
-  <g font-family="system-ui, sans-serif" fill="#e9f0f7" font-size="13">
-    <text x="25" y="35" fill="#78c4ff" font-size="17" font-weight="700">GitHub in numbers</text>
-    <text x="25" y="63">Profile contributions · last year</text>
-    <text x="385" y="63" text-anchor="end" font-weight="700">2,349</text>
-    <text x="25" y="84">Of which private or internal</text>
-    <text x="385" y="84" text-anchor="end" font-weight="700">1,891</text>
-    <text x="25" y="105">Public commits · last year</text>
-    <text x="385" y="105" text-anchor="end" font-weight="700">360</text>
-    <text x="25" y="126">Public repos contributed to · last year</text>
-    <text x="385" y="126" text-anchor="end" font-weight="700">13</text>
-    <text x="25" y="147">Public pull requests opened</text>
-    <text x="385" y="147" text-anchor="end" font-weight="700">38</text>
-    <text x="25" y="168">Public issues opened</text>
-    <text x="385" y="168" text-anchor="end" font-weight="700">39</text>
-    <text x="25" y="189">Stars earned on public repos</text>
-    <text x="385" y="189" text-anchor="end" font-weight="700">27</text>
+  <desc id="description">Contributions · last year: 2,420. Active days · last year: 347. Stars earned: 27. Repositories: 12.</desc>
+  <rect x="0.5" y="0.5" width="377" height="189" rx="14" fill="#10151d" stroke="#526c81"/>
+  <path d="M25 49H353 M25 117H353 M189 60V173" fill="none" stroke="#566474" opacity="0.55"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="25" y="33" fill="#78c4ff" font-size="19" font-weight="700">GitHub in numbers</text>
+    <text x="25" y="84" fill="#e9f0f7" font-size="25" font-weight="700">2,420</text>
+    <text x="25" y="103" fill="#9aaabb" font-size="13">Contributions · last year</text>
+    <text x="210" y="84" fill="#e9f0f7" font-size="25" font-weight="700">347</text>
+    <text x="210" y="103" fill="#9aaabb" font-size="13">Active days · last year</text>
+    <text x="25" y="150" fill="#e9f0f7" font-size="25" font-weight="700">27</text>
+    <text x="25" y="169" fill="#9aaabb" font-size="13">Stars earned</text>
+    <text x="210" y="150" fill="#e9f0f7" font-size="25" font-weight="700">12</text>
+    <text x="210" y="169" fill="#9aaabb" font-size="13">Repositories</text>
   </g>
 </svg>

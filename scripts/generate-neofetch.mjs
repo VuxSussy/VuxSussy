@@ -40,44 +40,23 @@ async function github(path) {
   return response.json();
 }
 
-async function loadGitHubActivity() {
+async function loadGitHubCalendar() {
   const response = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
     signal: AbortSignal.timeout(20_000),
     body: JSON.stringify({
-      query: `query ($login: String!, $pullRequests: String!, $issues: String!) {
+      query: `query ($login: String!) {
         user(login: $login) {
           contributionsCollection {
-            restrictedContributionsCount
             contributionCalendar {
               totalContributions
               weeks { contributionDays { date contributionCount } }
             }
-            commits: commitContributionsByRepository(maxRepositories: 100) {
-              repository { ...RepositoryVisibility }
-              contributions { totalCount }
-            }
-            issues: issueContributionsByRepository(maxRepositories: 100) {
-              repository { ...RepositoryVisibility }
-            }
-            pullRequests: pullRequestContributionsByRepository(maxRepositories: 100) {
-              repository { ...RepositoryVisibility }
-            }
-            reviews: pullRequestReviewContributionsByRepository(maxRepositories: 100) {
-              repository { ...RepositoryVisibility }
-            }
           }
         }
-        pullRequests: search(type: ISSUE, query: $pullRequests) { issueCount }
-        issues: search(type: ISSUE, query: $issues) { issueCount }
-      }
-      fragment RepositoryVisibility on Repository { id visibility }`,
-      variables: {
-        login,
-        pullRequests: `author:${login} is:pr is:public`,
-        issues: `author:${login} is:issue is:public`,
-      },
+      }`,
+      variables: { login },
     }),
   });
   if (!response.ok) throw new Error(`GitHub GraphQL returned HTTP ${response.status}.`);
@@ -85,27 +64,12 @@ async function loadGitHubActivity() {
   if (errors?.length || !data?.user) {
     throw new Error(`Could not load GitHub activity: ${errors?.map(({ message }) => message).join(", ") || "user missing"}.`);
   }
-  const { commits, issues, pullRequests, reviews, contributionCalendar, restrictedContributionsCount } =
-    data.user.contributionsCollection;
+  const { contributionCalendar } = data.user.contributionsCollection;
   const days = contributionCalendar.weeks.flatMap(({ contributionDays }) => contributionDays);
   if (!days.length || days.reduce((total, day) => total + day.contributionCount, 0) !== contributionCalendar.totalContributions) {
     throw new Error("GitHub contribution calendar did not match its reported total.");
   }
-  const publicCommits = commits.filter(({ repository }) => repository.visibility === "PUBLIC");
-  const publicRepositories = new Set(
-    [...publicCommits, ...issues, ...pullRequests, ...reviews]
-      .map(({ repository }) => repository)
-      .filter(({ visibility }) => visibility === "PUBLIC")
-      .map(({ id }) => id),
-  );
-  return {
-    days,
-    privateContributions: restrictedContributionsCount,
-    commits: publicCommits.reduce((total, entry) => total + entry.contributions.totalCount, 0),
-    contributedTo: publicRepositories.size,
-    pullRequests: data.pullRequests.issueCount,
-    issues: data.issues.issueCount,
-  };
+  return days;
 }
 
 async function loadProfile() {
@@ -338,27 +302,22 @@ function render(theme, profile, portrait, stats, now) {
 </svg>\n`.replace(/[ \t]+$/gm, "");
 }
 
-function renderNumbers(theme, { stars, contributions }, { privateContributions, commits, contributedTo, pullRequests, issues }) {
-  const rows = [
-    ["Profile contributions · last year", contributions],
-    ["Of which private or internal", privateContributions],
-    ["Public commits · last year", commits],
-    ["Public repos contributed to · last year", contributedTo],
-    ["Public pull requests opened", pullRequests],
-    ["Public issues opened", issues],
-    ["Stars earned on public repos", stars],
+function renderNumbers(theme, { stars, contributions, activeDays, repos }) {
+  const metrics = [
+    { label: "Contributions · last year", value: contributions, x: 25, y: 84 },
+    { label: "Active days · last year", value: activeDays, x: 210, y: 84 },
+    { label: "Stars earned", value: stars, x: 25, y: 150 },
+    { label: "Repositories", value: repos, x: 210, y: 150 },
   ];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="209" viewBox="0 0 410 209" role="img" aria-labelledby="title description">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="378" height="190" viewBox="0 0 378 190" role="img" aria-labelledby="title description">
   <title id="title">GitHub in numbers</title>
-  <desc id="description">${rows.map(([label, value]) => `${xml(label)}: ${number.format(value)}`).join(". ")}.</desc>
-  <rect x="0.5" y="0.5" width="409" height="208" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
-  <g font-family="system-ui, sans-serif" fill="${theme.text}" font-size="13">
-    <text x="25" y="35" fill="${theme.accent}" font-size="17" font-weight="700">GitHub in numbers</text>
-    ${rows.map(([label, value], index) => {
-      const y = 63 + index * 21;
-      return `<text x="25" y="${y}">${xml(label)}</text>
-    <text x="385" y="${y}" text-anchor="end" font-weight="700">${number.format(value)}</text>`;
-    }).join("\n    ")}
+  <desc id="description">${metrics.map(({ label, value }) => `${xml(label)}: ${number.format(value)}`).join(". ")}.</desc>
+  <rect x="0.5" y="0.5" width="377" height="189" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
+  <path d="M25 49H353 M25 117H353 M189 60V173" fill="none" stroke="${theme.rule}" opacity="0.55"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="25" y="33" fill="${theme.accent}" font-size="19" font-weight="700">GitHub in numbers</text>
+    ${metrics.map(({ label, value, x, y }) => `<text x="${x}" y="${y}" fill="${theme.text}" font-size="25" font-weight="700">${number.format(value)}</text>
+    <text x="${x}" y="${y + 19}" fill="${theme.muted}" font-size="13">${xml(label)}</text>`).join("\n    ")}
   </g>
 </svg>\n`;
 }
@@ -391,12 +350,10 @@ function renderStreak(theme, { contributions, streak, longest }) {
 }
 
 async function main() {
-  const [{ profile, repositories }, contributionData] = await Promise.all([
+  const [{ profile, repositories }, days] = await Promise.all([
     loadProfile(),
-    token ? loadGitHubActivity() : loadContributionDays().then((days) => ({ days })),
+    token ? loadGitHubCalendar() : loadContributionDays(),
   ]);
-  const { days } = contributionData;
-  if (!token) console.warn("Set GH_TOKEN or GITHUB_TOKEN to also refresh GitHub in numbers.");
   const now = new Date();
   const avatar = new URL(profile.avatar_url);
   avatar.searchParams.set("s", "256");
@@ -408,7 +365,7 @@ async function main() {
   const files = Object.entries(themes).flatMap(([mode, theme]) => [
     [`neofetch-${mode}.svg`, render(theme, profile, portrait, stats, now)],
     [`github-streak-${mode}.svg`, renderStreak(theme, stats)],
-    ...(token ? [[`github-numbers-${mode}.svg`, renderNumbers(theme, stats, contributionData)]] : []),
+    [`github-numbers-${mode}.svg`, renderNumbers(theme, stats)],
   ]);
 
   await mkdir(assetDirectory, { recursive: true });
