@@ -13,9 +13,6 @@
 </p>
 
 <p align="center">
-  <a href="#👨‍💻-about-me"><strong>About</strong></a> ·
-  <a href="#🛠️-side-projects"><strong>Side projects</strong></a> ·
-  <a href="#📊-my-github-analytics"><strong>Activity</strong></a> ·
   <a href="https://sussydev.vercel.app/"><strong>Portfolio ↗</strong></a>
 </p>
 
