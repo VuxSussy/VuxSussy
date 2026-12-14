@@ -78,6 +78,12 @@
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/SIMARSINGHRAYAT/SIMARSINGHRAYAT/9535169f572971ffe427c0bab7b1c53c62787f98/assets/separator.svg" />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VuxSussy/VuxSussy/output/pacman-contribution-graph-dark.svg" />
+    <img src="https://raw.githubusercontent.com/VuxSussy/VuxSussy/output/pacman-contribution-graph.svg" alt="Pac-Man animation of VuxSussy’s GitHub contributions" width="760" />
+  </picture>
+</p>
   <img src="./assets/separator-still.svg" alt="" width="100%" />
 </picture>
 
