@@ -102,6 +102,10 @@
 </picture>
 
 <div align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/sussy-pixel-city.gif" />
+    <img src="./assets/sussy-pixel-city-still.png" width="1200" height="250" alt="meow" />
+  </picture>
 
 <sub>⭐ Thanks for stopping by! ⭐</sub>
 
