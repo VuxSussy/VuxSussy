@@ -24,8 +24,8 @@
 ## 👨‍💻 About me
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark-26740508d6ec4bd5.svg" />
-  <img src="./assets/neofetch-light-848e444428ef796e.svg" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark-7f071d6ab9964dcc.svg" />
+  <img src="./assets/neofetch-light-5e2e5e280a367414.svg" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
 </picture>
 
 <picture>
@@ -59,12 +59,12 @@
 
 <p align="center">
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark-22ec9bbac4ceb234.svg" />
-    <img src="./assets/github-numbers-light-593447d9c3021bae.svg" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark-54ce5ccad0f9a2f4.svg" />
+    <img src="./assets/github-numbers-light-900e5e9766f0eede.svg" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
   </picture></a>
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-languages-dark-b5bf1295b9649245.svg" />
-    <img src="./assets/github-languages-light-e5cbd1db4ed8d1e7.svg" alt="Most-used languages in Sussy’s public GitHub repositories." width="378" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-languages-dark-1fbd47ca87971e2c.svg" />
+    <img src="./assets/github-languages-light-4c6d109fcc1f2605.svg" alt="Most-used languages in Sussy’s public GitHub repositories." width="378" />
   </picture></a>
 </p>
 

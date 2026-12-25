@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="190" viewBox="0 0 378 190" role="img" aria-labelledby="title description">
+  <title id="title">Top repository languages</title>
+  <desc id="description">Luau 32.2%, HTML 22.2%, Python 18%, C# 9.3%, C++ 9.2%, Swift 9.1%</desc>
+  <rect x="0.5" y="0.5" width="377" height="189" rx="14" fill="#10151d" stroke="#526c81"/>
+  <path d="M25 49H353" fill="none" stroke="#566474" opacity="0.55"/>
+  <defs><clipPath id="bar"><rect x="25" y="65" width="328" height="10" rx="5"/></clipPath></defs>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#e9f0f7">
+    <text x="25" y="33" fill="#78c4ff" font-size="19" font-weight="700">Top repository languages</text>
+    <g clip-path="url(#bar)">
+      <rect x="25" y="65" width="105.53357799181123" height="10" fill="#00a9f0"/>
+      <rect x="130.53357799181123" y="65" width="72.76206501599098" height="10" fill="#e44d26"/>
+      <rect x="203.2956430078022" y="65" width="58.89255022112574" height="10" fill="#3572a5"/>
+      <rect x="262.18819322892796" y="65" width="30.61001377101156" height="10" fill="#2b7489"/>
+      <rect x="292.7982069999395" y="65" width="30.27385343255024" height="10" fill="#e75083"/>
+      <rect x="323.07206043248976" y="65" width="29.927939567510258" height="10" fill="#7359b8"/>
+    </g>
+    <circle cx="29" cy="102" r="4" fill="#00a9f0"/>
+    <text x="40" y="106">Luau</text>
+    <text x="183" y="106" fill="#9aaabb" text-anchor="end">32.2%</text>
+    <circle cx="29" cy="126" r="4" fill="#e44d26"/>
+    <text x="40" y="130">HTML</text>
+    <text x="183" y="130" fill="#9aaabb" text-anchor="end">22.2%</text>
+    <circle cx="29" cy="150" r="4" fill="#3572a5"/>
+    <text x="40" y="154">Python</text>
+    <text x="183" y="154" fill="#9aaabb" text-anchor="end">18%</text>
+    <circle cx="199" cy="102" r="4" fill="#2b7489"/>
+    <text x="210" y="106">C#</text>
+    <text x="353" y="106" fill="#9aaabb" text-anchor="end">9.3%</text>
+    <circle cx="199" cy="126" r="4" fill="#e75083"/>
+    <text x="210" y="130">C++</text>
+    <text x="353" y="130" fill="#9aaabb" text-anchor="end">9.2%</text>
+    <circle cx="199" cy="150" r="4" fill="#7359b8"/>
+    <text x="210" y="154">Swift</text>
+    <text x="353" y="154" fill="#9aaabb" text-anchor="end">9.1%</text>
+  </g>
+</svg>
