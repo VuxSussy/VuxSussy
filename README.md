@@ -24,8 +24,8 @@
 ## 👨‍💻 About me
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark-e257bf3d03baef8d.svg" />
-  <img src="./assets/neofetch-light-d75cfd106d85b671.svg" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark-8321fe7399972fc3.svg" />
+  <img src="./assets/neofetch-light-ba7588ce251b0ff7.svg" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
 </picture>
 
 <picture>
@@ -59,19 +59,19 @@
 
 <p align="center">
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark-2acac384271db9f0.svg" />
-    <img src="./assets/github-numbers-light-91aceae6c2e966ae.svg" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark-37c134425b189d90.svg" />
+    <img src="./assets/github-numbers-light-891d24a64f380c1a.svg" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
   </picture></a>
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-languages-dark-1fbd47ca87971e2c.svg" />
-    <img src="./assets/github-languages-light-4c6d109fcc1f2605.svg" alt="Most-used languages in Sussy’s public GitHub repositories." width="378" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-languages-dark-de561f7601dc40af.svg" />
+    <img src="./assets/github-languages-light-88b7f14ffdef07fe.svg" alt="Most-used languages in Sussy’s public GitHub repositories." width="378" />
   </picture></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/VuxSussy"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark-37623cbc1e7e652e.svg" />
-    <img src="./assets/github-streak-light-b12d6f5e2fb8562c.svg" alt="VuxSussy’s GitHub contributions, current streak, and longest streak in the last year." width="760" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark-62a84b152a87190d.svg" />
+    <img src="./assets/github-streak-light-deffb121c511dede.svg" alt="VuxSussy’s GitHub contributions, current streak, and longest streak in the last year." width="760" />
   </picture></a>
 </p>
 
