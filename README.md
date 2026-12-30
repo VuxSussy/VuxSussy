@@ -24,8 +24,8 @@
 ## 👨‍💻 About me
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark-06d73901f13be62e.svg" />
-  <img src="./assets/neofetch-light-afb4defac6b67e9d.svg" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark-c34152048dbe2cfb.svg" />
+  <img src="./assets/neofetch-light-c916cdb8081c07c0.svg" width="100%" alt="VuxSussy’s Neofetch profile with a green ASCII avatar, contact details, and GitHub contribution statistics." />
 </picture>
 
 <picture>
@@ -59,8 +59,8 @@
 
 <p align="center">
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark-330bacb1c464f097.svg" />
-    <img src="./assets/github-numbers-light-803593418f83796b.svg" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-numbers-dark-354ff73de7e9857c.svg" />
+    <img src="./assets/github-numbers-light-d73bc247b327b5aa.svg" alt="Sussy’s contributions, active days, stars earned, and repositories." width="378" />
   </picture></a>
   <a href="https://github.com/VuxSussy?tab=repositories"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-languages-dark-de561f7601dc40af.svg" />
@@ -70,8 +70,8 @@
 
 <p align="center">
   <a href="https://github.com/VuxSussy"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark-62a84b152a87190d.svg" />
-    <img src="./assets/github-streak-light-deffb121c511dede.svg" alt="VuxSussy’s GitHub contributions, current streak, and longest streak in the last year." width="760" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark-fca6c49e12aeefea.svg" />
+    <img src="./assets/github-streak-light-0909c65edaf83ef5.svg" alt="VuxSussy’s GitHub contributions, current streak, and longest streak in the last year." width="760" />
   </picture></a>
 </p>
 
